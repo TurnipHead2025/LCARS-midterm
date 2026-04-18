@@ -1,0 +1,764 @@
+/* Midterm Sprint
+  Sheri Evangelene
+February  2026 */
+
+
+ *{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  font-family: Helvetica, sans-serif;
+}
+
+/*colors
+
+ purple:   rgba(187, 91, 229, 0.911);
+ red:      rgba(238, 29, 29, 0.911);
+ gold:     rgba(255, 208, 0, 0.812);
+ blue:     rgba(130, 132, 237, 0.911);
+ orange: true orange
+
+ top,right,bottom,left
+ or top/bottom left/right 1px 2px
+*/
+
+
+
+
+body {
+  background-color: black;
+  min-height: 100vh; /* at least full screen height*/
+  display: flex; /* makes body flex container*/
+  flex-direction: column; /* stack children vertically*/
+  }
+
+
+main { 
+    display: flex;
+    flex: 1; /* fill leftover vertical space*/
+    align-items: stretch; /* all children columns stretch to same height*/
+    gap: 0px;
+    width: 100%;
+}
+
+
+/* the basics*/
+
+.center{
+    text-align: center;
+}
+.indent{
+    margin-left: 32px;
+}
+.indent2{
+    margin-left: 16px;
+}
+.hidden {  
+    display: none !important; /* used important to hide form on confirmation screen*/
+}
+.white{
+    color:white;
+}
+.blue{
+    color: orange;
+}
+.red{
+    color: red;
+}
+.lineTight{
+    line-height: 1.5;
+}
+
+.logo{
+    width: 40px;
+    height: 80px;
+}
+@keyframes blink{  /* keyframe for blink animation*/
+    0%, 70% {     /*From 0% to 49% of the animation → fully visible (opacity: 1)*/
+        opactity: 1;
+    }
+    70%,100%{
+        opacity: 0;   
+    }
+}
+@keyframes scan {    /*keyfame for scan animation*/
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+
+
+
+/* Styles for the header */
+
+.headerContainer{
+    position: relative;
+    height: auto;
+}
+
+.purpleboxHead{  /* DON"T FORGET TO MAKE A CLICAKABLE ZONE*/
+    display: flex;
+    align-items: flex-end;   /* Aligns content to the bottom */
+    justify-content: flex-start; /* Aligns content to the left */
+    position: relative;
+    background-color: rgba(187, 91, 229, 0.911);
+    width: 100%;
+    height: 54px;
+}
+
+.purpClickZone {    /* clickable zone on sidebar so the sound is activated only here*/
+    background-color: transparent;
+    position: absolute;
+    width: 104px;
+    height: 54px;
+    left: 0;    
+}
+
+.welcomeText{    /*bottom text for the purple box*/
+    margin-left:20px;
+    margin-top: 0;
+}
+
+.blueboxHead{    /* blue box underlay*/
+    background-color: rgba(130, 132, 237, 0.911);
+    margin-top: 4px;
+    width: 100%;
+    height: 120px;
+    position: relative;
+}
+
+.blueClickZone {    /* clickable zone on sidebar so the sound is activated only here*/
+    background-color: transparent;
+    position: absolute;
+    width: 104px;
+    height: 128px;
+    left: 0;
+    top: 16px;
+    
+}
+
+.blackboxoverlay{   /* the rounded box overlay*/
+    background-color: black;
+    position: absolute;
+    top: 0;
+    left: 104px;
+    right: 0;
+    width: auto;
+    height:100%;
+    border-bottom-left-radius: 20px;    
+    z-index: 2;
+}
+
+.btnorange{   /* Reservation button*/
+    position: absolute;   
+    left: 20%;
+    top: 45%;
+    padding: 8px;
+    text-align: right;
+    background-color: orange;
+    border-radius: 36px;
+    height: 72px;
+    width: 160px;
+}
+
+.titlediv{      /* Main title in the header*/
+    color:white;
+    font-size: clamp(2rem, 6vw, 4rem); /* Responsive font size */
+    position: absolute;
+    right: 15%;
+    top: 40%;
+    display: flex;          
+    align-items: center;     /* vertically centers logo with text */
+    gap: 20px;              /* space between text and logo */
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    min-width: 0;
+}
+
+.subtitleP{
+    color:white;
+    font-size: 1rem;
+    position: absolute;
+    right: 6vw;
+    top: 90%;
+}
+
+.logo{
+    width: 8vw;      /* 8% of viewport width */
+    height: auto;    /* keeps aspect ratio */
+    max-width: 60px; /* optional: prevents it from getting too big */
+    min-width: 32px; /* optional: prevents it from getting too small */
+}
+
+.bluestrip{
+    background-color: rgba(130, 132, 237, 0.911);
+    height: 10px;
+    width: 100%;
+    position: relative;
+    margin-bottom: 4px;
+}
+
+.orangesq1{    /* Tiny orange squares top*/
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    bottom: 0px;
+    left: 204px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq2{
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    bottom: 0px;
+    left: 304px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq3{
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    bottom: 0px;
+    left: 404px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq4{
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    bottom: 0px;
+    left: 504px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq5{
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    bottom: 0px;
+    left: 604px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+
+.redstrip{
+    background-color: rgba(238, 29, 29, 0.911);
+    height: 10px;
+    width: 100%;
+    position: relative;
+    margin-top: 4px;
+}
+
+.orangesq1b{    /* Tiny orange squares bottom*/
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 0px;
+    left: 204px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq2b{
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 0px;
+    left: 304px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq3b{
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 0px;
+    left: 404px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq4b{
+    background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 0px;
+    left: 504px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+.orangesq5b{
+     background-color: orange;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 0px;
+    left: 604px;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+
+
+/* 1st column in Main*/
+
+.sidebar{  /* div that wraps all the LCAR stuff*/
+    width: 104px;  /* matches box widths */
+    flex-shrink: 0;  /* prevents it from getting squished */
+}
+
+.redBoxC1{
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    background-color: rgba(238, 29, 29, 0.911);   
+    margin: 0px 0px 4px 0px;
+    width: 114px;
+    height: 230px;
+    padding: 5px;   
+}
+
+.goldboxC1{
+    background-color: rgba(255, 208, 0, 0.812);
+    margin: 4px 0px 4px 0px;
+    width: 114px;
+    height: 96px;
+    padding: 5px;
+}
+
+.purpleboxC1{
+    background-color: rgba(187, 91, 229, 0.911);
+    margin: 4px 0px 4px 0px;
+    width: 114px;
+    height: 196px;
+    padding: 5px;
+}
+
+.blueboxC1{
+    background-color: rgba(130, 132, 237, 0.911);
+    margin: 4px 0px 0px 0px;
+    width: 114px;
+    height: 96px;
+    padding: 5px;
+}
+
+
+/* LCARS 2nd column*/
+.column2{
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 15px;
+  position: relative;
+  z-index:3;
+}
+
+.blackBoxC2{
+    background-color:black;
+    height:630px;
+    width: 15px;
+    border-radius: 35px;  
+    position: absolute; 
+}
+
+
+/*buttons Nav column 3 */
+
+.buttonColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btnredC3{
+    padding: 8px;
+    margin-top: 20px;
+    text-align: right;
+    background-color:rgba(238, 29, 29, 0.911) ;
+    border-radius: 36px;
+    height: 56px;
+    width: 120px;
+    
+}
+
+.btnpurpleC3{
+    padding: 8px;
+    text-align: right;
+    background-color:rgba(187, 91, 229, 0.911);
+    border-radius: 36px;
+    height: 56px;
+    width: 120px;
+}
+
+.btnblueC3{
+    padding: 8px;
+    text-align: right;
+    background-color:rgba(130, 132, 237, 0.911);
+    border-radius: 36px;
+    height: 56px;
+    width: 120px;
+}
+
+.numbers1{
+    color:white;
+    margin-left: 20px;
+}
+
+.numbers2{
+    color:red;
+    margin-left: 20px;
+}
+
+.btngoldC3{
+    padding: 8px;
+    text-align: right;
+    background-color:rgba(255, 208, 0, 0.812);
+    border-radius: 36px;
+    height: 56px;
+    width: 120px;
+}
+
+
+
+/* Area for pics (home) column 4*/
+.contentArea{
+    flex-grow: 1;  /* effects width*/
+    display: grid;
+    grid-template-columns: 1fr 1.8fr; /*fractional unit*/
+    column-gap: 0px;
+    align-items: start;
+
+    background-image: url(../media/STImages/noisedark.png);
+    background-size: cover;
+    padding: 10px;
+    border-radius: 35px;
+    height: auto; /* content defines height*/
+    min-width: 0; /*In flex layouts, min-width: 0; lets a flex item shrink smaller than its content’s preferred width*/
+    padding:  20px 10px 10px 10px;
+}
+
+.contentArea > h2, /* > direct child selector. only h2 elements that are directly inside .contentArea.*/
+.contentArea > p,
+.contentArea > .areah1 {
+  grid-column: 1;
+}
+
+.contentArea > .carousel {
+  grid-column: 2;
+  grid-row: 1 / -1;  /* span from row 1 to the last row */
+  align-self: start;
+}
+
+.areah1{  /* blinking text*/
+    color:white;
+    text-align: left;
+    text-decoration: underline;
+    animation: blink 2s infinite; /* the animation here*/
+    margin-top:60px;
+}
+
+.prevbtn{   
+    padding: 8px;
+    margin-left: 25px;
+    text-align: right;
+    background-color: black;
+    color: white;
+    border-radius: 36px;
+    height: 32px;
+    width: 88px;
+}
+
+#homeCarousel{  /* the images*/   
+    border-radius: 12px;
+    border: 2px solid white;
+    width: 100% ; /* 100% of parent (carousel)*/
+    max-width: 560px;
+    aspect-ratio: 16/9;
+    object-fit: cover; /* fills space. crops when needed*/
+    object-position: center;
+    height: auto;
+}
+
+.carousel{   /* images and button div*/
+    display: flex;
+    margin-top: 80px;
+    flex-direction: row;  /* side by side */
+    align-items: center;    /* vertically center the buttons with the image */
+
+}
+
+.contentText{
+    color:white;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+
+/* column 5 black box*/
+.column5{
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 40px;
+  margin-right: -32px;
+  position: relative;
+  z-index:3;
+}
+
+.blackBoxC5{
+    background-color: black;
+    height:630px;
+    width: 20px;
+    border-radius: 35px;  
+    position: absolute; 
+}
+
+/*column 6 LCARS*/
+.column6{  /* div that wraps all the LCAR stuff*/
+    width: 104px;  /* matches box widths */
+    flex-shrink: 0;  /* prevents it from getting squished */
+}
+
+.redboxC6{
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    background-color: rgba(238, 29, 29, 0.911);   
+    margin: 0px 0px 4px 0px;
+    width: 104px;
+    height: 230px;
+    padding: 5px;
+    text-align: right;
+   
+}
+
+.goldboxC6{
+    background-color: rgba(255, 208, 0, 0.812);
+    margin: 4px 0px 4px 0px;
+    width: 104px;
+    height: 96px;
+    padding: 5px;
+    text-align: right;
+}
+
+.purpleboxC6{
+    background-color: rgba(187, 91, 229, 0.911);
+    margin: 4px 0px 4px 0px;
+    width: 104px;
+    height: 196px;
+    padding: 5px;
+    text-align: right;
+}
+
+.blueboxC6{
+    background-color: rgba(130, 132, 237, 0.911);
+    margin: 4px 0px 0px 0px;
+    width: 104px;
+    height: 96px;
+    padding: 5px;
+    text-align: right;
+}
+
+
+/* Styles for the reservations section*/
+
+.contentAreaRes{ /* Content area for from and confirmation*/
+    flex-grow: 1;  /* effects width*/
+    background-image: url(../media/STImages/noiseFed.png);
+    background-size: cover;
+    flex-grow: 1;  /* effects width*/
+    padding: 10px;
+    border-radius: 35px;
+    height:auto; /* content defines height*/
+    min-width: 0; /*In flex layouts, min-width: 0; lets a flex item shrink smaller than its content’s preferred width*/
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+.form{
+    display: flex;
+    flex-direction: column; /*stack the label on the input*/
+    align-items: flex-start;
+    width: 45vw; 
+    height: 500px;
+    background: linear-gradient(
+  to right,
+  #081b2fb0 0%,
+  #1d62ac7e,60%,
+  #081b2f7e 100%);
+    color:white;
+    padding: 10px;
+    margin: auto;
+}
+
+.formH1{   /* Call to reserve*/
+    text-align: center;
+    color:white;
+    margin: 20px;
+}
+
+.labelDiv{   /* the div around each label*/
+   width: 320px;        /* pick your desired field width */
+   margin: 16px auto 0; /* centers the block */  
+}
+
+.label{        /*text in the label*/
+    display: block;
+    margin-bottom: 4px;
+    width: 100%;
+    text-align: left; 
+    font-size: 18px;
+   
+ }
+
+.input{       /* the input box*/
+    width: 100%;
+    height: 22px;
+    background-color: beige;
+    margin-bottom: 10px;
+    border-radius: 16%;
+} 
+
+.submitBtn{ /* the button for the user to submit answers*/
+    padding: 8px;
+    margin-left: 25px;
+    margin-top:20px;
+    text-align: right;
+    background-color:rgba(238, 29, 29, 0.911) ;
+    border-radius: 36px;
+    height: 72px;
+    width: 160px;
+}
+
+.btnorHome{ /* Extra home nav for the reservation page*/
+    position: absolute;   
+    left: 20%;
+    top: 45%;
+    padding: 8px;
+    text-align: right;
+    background-color: orange;
+    border-radius: 36px;
+    height: 72px;
+    width: 160px;
+}
+
+/* Styles for error and the success screen*/
+
+.success{
+    color: white;
+    background-color: rgb(241, 108, 131);
+    padding: 10px;
+    text-align: center;
+    font-size: 1.5 rem;
+    font-weight: bold;
+    border-radius: 20px;
+    order: 3px solid rgba(255, 208, 0, 0.9);  
+    margin: 20px 0;
+}
+
+.error{
+    color: white;
+    background-color: rgba(187, 91, 229, 0.911);
+    padding: 10px;
+    text-align: center;
+
+}     
+
+#confirmationScreen {
+    color:white;
+    margin-top:10px;
+    text-align: center;
+    font-size: 1.5em;
+}
+ 
+.successHeader h2 {
+    margin: 0;
+    font-size: 2em;
+    color: black;
+}
+
+.successHeader p {
+    margin: 5px 0 0 0;
+    font-size: 1.2em;
+    color: black;
+}
+
+
+.transmission {
+    color: rgba(255, 208, 0, 0.9); 
+    font-size: 1.8em;
+    margin: 10px 0;
+    letter-spacing: 3px;
+    animation: blink 1.5s infinite;
+}
+
+
+#reservationDetails {
+    background: linear-gradient(
+  to right,
+  #081b2f7e 0%,
+  #1d62ac7e,50%,
+  #081b2f7e 100%);
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 20px;
+    font-size: 1.3em;
+    line-height: 1.5em;
+}
+
+/* scan line effect*/
+#confirmationScreen {
+  position: relative;  /* needed for absolute positioning inside */
+  /* my existing styles */
+}
+
+/* ::before creates a fake element that sits inside the parent, before all the real content */
+#confirmationScreen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to bottom, 
+    transparent,
+    rgba(255, 208, 0, 0.8),  /* gold scan line. edges blurred */
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(255, 208, 0, 0.6); /* horizontal, vertical, blur radius*/
+  animation: scan 3s linear infinite;
+  pointer-events: none;  /* so it doesn't block clicks */
+}
+
+
+
+/*Footer*/
+.footer{
+    background-color:rgba(130, 132, 237, 0.911);
+    height: 10px;
+    width: 100%;
+    margin:0;
+}
